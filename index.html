@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Bravona Forte - Natural Curves | Courbes Naturelles</title>
+  <meta name="description" content="Boost your confidence with Bravona Forte. Natural cream and capsules designed to enhance your bust safely and effectively. / Renforcez votre confiance avec Bravona Forte. Crème et gélules naturelles pour améliorer votre poitrine.">
+  <style>
+    body { font-family: Arial, sans-serif; text-align: center; padding: 40px; background: #fafafa; }
+    h1 { color: #d6336c; }
+    p, li { font-size: 18px; color: #333; }
+    ul { list-style: none; padding: 0; }
+    li { margin: 8px 0; }
+    a.button { display: inline-block; margin-top: 20px; padding: 12px 25px; background: #d6336c; color: #fff; text-decoration: none; border-radius: 8px; font-weight: bold; }
+    a.button:hover { background: #b52d59; }
+    .hidden { display: none; }
+    .lang-switch { margin-top: 30px; }
+    .lang-switch button {
+      margin: 0 5px; padding: 8px 16px;
+      border: none; border-radius: 6px;
+      background: #444; color: #fff;
+      cursor: pointer;
+    }
+    .lang-switch button:hover { background: #000; }
+  </style>
+</head>
+<body>
+  <!-- English Content -->
+  <div id="en-content">
+    <h1>Get Fuller, Firmer & Natural Curves</h1>
+    <p>Boost your confidence with <strong>Bravona Forte</strong> — a powerful set of cream and capsules designed to naturally enhance your bust.</p>
+    <ul>
+      <li>🌱 Natural ingredients with phytoestrogens</li>
+      <li>💕 Helps improve firmness and volume</li>
+      <li>🙌 Safe, non-invasive & painless solution</li>
+      <li>🌍 Thousands of satisfied women worldwide</li>
+    </ul>
+    <a href="https://nplink.net/dflss02p" target="_blank" class="button">🔥 Order Now</a>
+  </div>
+
+  <!-- French Content -->
+  <div id="fr-content" class="hidden">
+    <h1>Obtenez des courbes plus fermes et naturelles</h1>
+    <p>Renforcez votre confiance avec <strong>Bravona Forte</strong> — une combinaison de crème et de gélules conçue pour améliorer naturellement votre poitrine.</p>
+    <ul>
+      <li>🌱 Ingrédients naturels riches en phytoestrogènes</li>
+      <li>💕 Aide à améliorer la fermeté et le volume</li>
+      <li>🙌 Solution sûre, non invasive et sans douleur</li>
+      <li>🌍 Des milliers de femmes satisfaites dans le monde</li>
+    </ul>
+    <a href="https://nplink.net/dflss02p" target="_blank" class="button">🔥 Commander Maintenant</a>
+  </div>
+
+  <!-- Language Switch -->
+  <div class="lang-switch">
+    <button onclick="showLanguage('en')">English</button>
+    <button onclick="showLanguage('fr')">Français</button>
+  </div>
+
+  <script>
+    async function detectLanguage() {
+      try {
+        let res = await fetch("https://ipapi.co/json/");
+        let data = await res.json();
+        let country = data.country_code;
+        console.log("Detected country:", country); // Debugging
+
+        // Only show French for main French-speaking countries
+        let frenchCountries = ["FR","BE","CH","LU"]; 
+
+        if (frenchCountries.includes(country)) {
+          showLanguage("fr");
+        } else {
+          showLanguage("en"); // default to English
+        }
+      } catch (e) {
+        showLanguage("en"); // fallback
+      }
+    }
+
+    function showLanguage(lang) {
+      document.getElementById("en-content").classList.add("hidden");
+      document.getElementById("fr-content").classList.add("hidden");
+      document.getElementById(lang + "-content").classList.remove("hidden");
+    }
+
+    detectLanguage();
+  </script>
+</body>
+</html>
